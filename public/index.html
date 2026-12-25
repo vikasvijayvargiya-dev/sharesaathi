@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ShareSaathi" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>ShareSaathi — शेयर साथी | Daily Multi-Factor Stock Decision Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">₹</div>
+        <div>
+          <h1 id="ui-brand-title">शेयर साथी (ShareSaathi)</h1>
+          <div class="brand-sub" id="ui-brand-sub">इंडियन बैंक और बजाज हाउसिंग — दैनिक मल्टी-फैक्टर निवेश डैशबोर्ड</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="status-pill" id="data-status-pill">
+          <span class="status-dot seed" id="data-status-dot"></span>
+          <span id="data-status-text">लोड हो रहा है...</span>
+        </div>
+        <button class="btn btn-sm" id="btn-lang" type="button">EN / हिन्दी</button>
+        <button class="btn btn-sm" id="btn-save-log" type="button">आज का लॉग सेव करें</button>
+        <button class="btn btn-primary btn-sm" id="btn-refresh" type="button">↻ लाइव रिफ्रेश</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Market Environment Strip -->
+    <section class="market-strip" id="market-strip"></section>
+
+    <!-- Market Mood Banner -->
+    <section class="mood-banner" id="mood-banner">
+      <div>
+        <div class="mood-title" id="mood-title">मार्केट माहौल लोड हो रहा है...</div>
+        <div class="mood-desc" id="mood-desc"></div>
+      </div>
+      <div class="status-pill" id="mood-score-pill">Market Score: --/100</div>
+    </section>
+
+    <!-- Hero Verdict Comparison -->
+    <div class="section-head">
+      <h2 id="ui-verdict-heading">आज की सिचुएशन और स्कोर (Daily Verdict)</h2>
+      <span class="brand-sub" id="ui-last-updated"></span>
+    </div>
+    <section class="hero-grid" id="hero-grid"></section>
+
+    <!-- Stock Tabs -->
+    <div class="stock-tabs" id="stock-tabs"></div>
+
+    <!-- Focused Stock Deep Dive -->
+    <section id="deep-dive">
+      <!-- Plain-Language Decision Reasoning -->
+      <div class="why-box" id="why-box"></div>
+
+      <!-- Interactive Price Chart -->
+      <div class="card chart-card">
+        <div class="card-title">
+          <span id="chart-title">प्राइस चार्ट और मूविंग एवरेज</span>
+          <div class="chart-controls">
+            <button class="btn btn-sm tf-btn" data-tf="30" type="button">1M</button>
+            <button class="btn btn-sm tf-btn active" data-tf="90" type="button">3M</button>
+            <button class="btn btn-sm tf-btn" data-tf="180" type="button">6M</button>
+            <button class="btn btn-sm tf-btn" data-tf="365" type="button">1Y</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="price-chart"></canvas>
+          <div class="chart-tooltip" id="chart-tooltip"></div>
+        </div>
+        <div class="chart-legend" id="chart-legend"></div>
+      </div>
+
+      <!-- 4 Core Factors Grid -->
+      <div class="factor-grid">
+        <!-- Factor 1: Market Environment -->
+        <div class="card" id="card-market-factor"></div>
+
+        <!-- Factor 2: Sentiment & News -->
+        <div class="card" id="card-sentiment-factor"></div>
+
+        <!-- Factor 3: Company Profile & Fundamentals -->
+        <div class="card" id="card-fundamental-factor"></div>
+
+        <!-- Factor 4: Technical Timing -->
+        <div class="card" id="card-technical-factor"></div>
+      </div>
+
+      <!-- Calculator & Weights Tuner -->
+      <div class="two-col">
+        <div class="card" id="card-calculator"></div>
+        <div class="card" id="card-weights"></div>
+      </div>
+
+      <!-- Watchlist Custom Stock Lookup -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">
+          <span id="ui-custom-lookup-title">कोई अन्य NSE शेयर चेक करें (Quick Check)</span>
+          <span class="brand-sub" id="ui-custom-lookup-sub">जैसे: SBIN, HDFCBANK, BAJFINANCE</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input id="custom-symbol-input" type="text" placeholder="SBIN या HDFCBANK" style="background:var(--bg-elev); border:1px solid var(--border-strong); color:var(--text); border-radius:9px; padding:8px 12px; width:220px; font-family:inherit;" />
+          <button class="btn btn-sm" id="btn-check-custom" type="button">चेक करें</button>
+          <div id="custom-symbol-result" style="font-size:0.84rem; color:var(--text-muted);"></div>
+        </div>
+      </div>
+
+      <!-- Daily Watch Journal -->
+      <div class="card">
+        <div class="card-title">
+          <span id="ui-journal-title">दैनिक ट्रैकिंग लॉग (Daily Watch History)</span>
+          <button class="btn btn-sm" id="btn-clear-log" type="button">लॉग साफ़ करें</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="journal-head"></tr>
+            </thead>
+            <tbody id="journal-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer" id="ui-disclaimer"></div>
+  </main>
+
+  <!-- Edit Quarterly Fundamentals Modal -->
+  <div class="modal-backdrop" id="fund-modal">
+    <div class="modal">
+      <div class="card-title" style="margin-bottom:4px;">
+        <span id="modal-title">तिमाही फंडामेंटल अपडेट करें</span>
+        <button class="btn btn-sm" id="btn-close-modal" type="button">✕</button>
+      </div>
+      <div class="brand-sub" id="modal-sub">जब नया तिमाही रिज़ल्ट आए, तो यहाँ नंबर अपडेट कर दें ताकि स्कोर हमेशा सटीक रहे।</div>
+      <div class="modal-grid" id="modal-fields"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-sm" id="btn-reset-fund" type="button">डिफ़ॉल्ट रिसेट</button>
+        <button class="btn btn-primary btn-sm" id="btn-save-fund" type="button">सेव और री-कैलकुलेट</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Embedded real seed snapshot for instant/offline load -->
+  <script src="snapshot_seed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

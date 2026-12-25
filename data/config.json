@@ -1,0 +1,147 @@
+{
+  "appName": "ShareSaathi",
+  "defaultLanguage": "hi",
+  "port": 8090,
+  "weights": {
+    "market": 20,
+    "sentiment": 20,
+    "fundamentals": 25,
+    "technicals": 25,
+    "valuation": 10
+  },
+  "portfolio": {
+    "INDIANB.NS": {
+      "qty": 10,
+      "avgPrice": 890,
+      "buyBudget": 10000
+    },
+    "BAJAJHFL.NS": {
+      "qty": 100,
+      "avgPrice": 85,
+      "buyBudget": 5000
+    }
+  },
+  "stocks": [
+    {
+      "symbol": "INDIANB.NS",
+      "ticker": "INDIANB",
+      "nameEn": "Indian Bank",
+      "nameHi": "इंडियन बैंक",
+      "sectorEn": "PSU Banking",
+      "sectorHi": "सरकारी बैंकिंग (PSU Bank)",
+      "sectorIndex": "^CNXPSUBANK",
+      "sectorIndexLabelEn": "Nifty PSU Bank",
+      "sectorIndexLabelHi": "निफ्टी PSU बैंक",
+      "newsQuery": "\"Indian Bank\" (share OR NSE OR INDIANB OR results) -\"South Indian Bank\"",
+      "sharesOutstandingCr": 134.69,
+      "fundamentals": {
+        "asOfQuarter": "Q2 FY27 (Sep 2026)",
+        "epsTtm": 96.5,
+        "bookValue": 610,
+        "roe": 15.9,
+        "roce": 6.0,
+        "dividendYield": 2.09,
+        "gnpa": 1.61,
+        "nnpa": 0.14,
+        "nim": 3.42,
+        "profitGrowthYoY": 14.71,
+        "niiGrowthYoY": 17.83,
+        "businessGrowthYoY": 14.22,
+        "casaRatio": 39.36,
+        "sectorAvgPe": 11.5,
+        "sectorAvgPb": 1.5,
+        "promoterHold": 73.84,
+        "diiHold": 16.77,
+        "fiiHold": 6.86,
+        "retailHold": 2.53
+      },
+      "profile": {
+        "summaryHi": "भारत का प्रमुख सार्वजनिक क्षेत्र का बैंक (PSU Bank) जिसकी मजबूत असेट क्वालिटी, कम NPA और स्थिर NIM इसे एक भरोसेमंद वैल्यू+डिविडेंड बैंकिंग शेयर बनाते हैं।",
+        "summaryEn": "A leading Indian public sector bank with improving asset quality, ultra-low Net NPA, steady NIM, and attractive valuation multiples relative to peers.",
+        "strengthsHi": [
+          "सस्ता वैल्यूएशन: P/E ~9x के आसपास (बैंकिंग सेक्टर औसत से कम)",
+          "बेहतर असेट क्वालिटी: GNPA 1.61% और NNPA सिर्फ 0.14%",
+          "लगातार मुनाफा ग्रोथ: Q2 FY27 में Net Profit 14.7% और NII 17.8% YoY बढ़ा",
+          "मजबूत सरकारी प्रमोटिंग (73.84%) और अच्छा डिविडेंड यील्ड (~2.1%)"
+        ],
+        "strengthsEn": [
+          "Attractive valuation around ~9x P/E (below broader banking average)",
+          "Strong asset quality with GNPA at 1.61% and Net NPA at just 0.14%",
+          "Healthy Q2 FY27 growth: Net Profit +14.7% YoY, NII +17.8% YoY",
+          "Strong Govt promoter backing (73.84%) and ~2.1% dividend yield"
+        ],
+        "risksHi": [
+          "RBI द्वारा ब्याज दरें घटाने पर NIM (मार्जिन) पर थोड़ा दबाव आ सकता है",
+          "सरकारी नीतियों और पूरे PSU बैंकिंग सेंटीमेंट का सीधा असर पड़ता है",
+          "तेज़ आर्थिक मंदी में क्रेडिट ग्रोथ धीमी हो सकती है"
+        ],
+        "risksEn": [
+          "RBI rate-cut cycles can temporarily compress Net Interest Margins (NIM)",
+          "Sensitive to government policy shifts and broad PSU banking sentiment",
+          "Economic slowdowns can moderate corporate and RAM loan growth"
+        ]
+      }
+    },
+    {
+      "symbol": "BAJAJHFL.NS",
+      "ticker": "BAJAJHFL",
+      "nameEn": "Bajaj Housing Finance",
+      "nameHi": "बजाज हाउसिंग फाइनेंस",
+      "sectorEn": "Housing Finance (NBFC)",
+      "sectorHi": "हाउसिंग फाइनेंस (NBFC)",
+      "sectorIndex": "NIFTY_FIN_SERVICE.NS",
+      "secondarySectorIndex": "^CNXREALTY",
+      "sectorIndexLabelEn": "Nifty Financial Services",
+      "sectorIndexLabelHi": "निफ्टी फाइनेंशियल सर्विसेज",
+      "newsQuery": "\"Bajaj Housing Finance\" (share OR NSE OR BAJAJHFL OR results)",
+      "sharesOutstandingCr": 832.8,
+      "fundamentals": {
+        "asOfQuarter": "Q2 FY27 (Sep 2026)",
+        "epsTtm": 3.37,
+        "bookValue": 28.8,
+        "roe": 12.1,
+        "roce": 10.2,
+        "dividendYield": 0.0,
+        "gnpa": 0.29,
+        "nnpa": 0.12,
+        "nim": 3.9,
+        "profitGrowthYoY": 17.7,
+        "niiGrowthYoY": 10.3,
+        "businessGrowthYoY": 25.0,
+        "casaRatio": 0,
+        "sectorAvgPe": 20.0,
+        "sectorAvgPb": 2.4,
+        "promoterHold": 86.7,
+        "diiHold": 0.54,
+        "fiiHold": 0.9,
+        "retailHold": 11.86
+      },
+      "profile": {
+        "summaryHi": "बजाज फाइनेंस के समर्थन वाली प्रमुख हाउसिंग फाइनेंस कंपनी। भारत में होम लोन, AUM ग्रोथ (25% YoY) और बहुत कम NPA (0.29%) इसकी मुख्य ताकत है।",
+        "summaryEn": "Backed by Bajaj Finance, one of India's fastest-growing housing finance companies with 25% YoY AUM growth and industry-leading asset quality (0.29% GNPA).",
+        "strengthsHi": [
+          "शानदार ग्रोथ: AUM ₹1.58 लाख करोड़ पार (+25% YoY), डिस्बर्समेंट +25% YoY",
+          "बेहतरीन असेट क्वालिटी: GNPA केवल 0.29% और NNPA 0.12%",
+          "बजाज ग्रुप का मजबूत ब्रांड, भरोसा और कम कॉस्ट ऑफ फंड्स",
+          "लंबी अवधि में रियल एस्टेट और होम लोन डिमांड बढ़ने का सीधा फायदा"
+        ],
+        "strengthsEn": [
+          "Strong compounding: AUM crossed ₹1.58 lakh Cr (+25% YoY), disbursements +25% YoY",
+          "Pristine asset quality: GNPA 0.29% and NNPA 0.12%",
+          "Strong Bajaj group backing, brand trust, and competitive cost of funds",
+          "Direct beneficiary of structural Indian housing demand"
+        ],
+        "risksHi": [
+          "PSU बैंकों की तुलना में महंगा वैल्यूएशन (P/E ~23x, P/B ~2.7x)",
+          "प्रमोटर हिस्सेदारी 86.7% है — SEBI न्यूनतम पब्लिक शेयरहोल्डिंग (MPS) नियम के चलते भविष्य में हिस्सेदारी बिक्री का सप्लाई प्रेशर रह सकता है",
+          "डिविडेंड अभी 0% है (कंपनी मुनाफा ग्रोथ में दोबारा निवेश कर रही है)"
+        ],
+        "risksEn": [
+          "Richer valuation compared to PSU banks (P/E ~23x, P/B ~2.7x)",
+          "High promoter holding (86.7%) creates potential supply overhang toward SEBI MPS norms",
+          "Zero dividend yield currently as profits are reinvested for growth"
+        ]
+      }
+    }
+  ]
+}
